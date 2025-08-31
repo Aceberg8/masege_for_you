@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Masáže u vás doma — mobilní masér v mořsky modrých tónech</title>
+  <meta name="description" content="Mobilní masáže u vás doma v jemných mořsky modrých tónech. Sportovní a relaxační masáž, baňkování. Dárkové poukazy pro vaše blízké." />
+  <style>
+    :root{
+      --primary:#0ea5b5;
+      --accent:#0284c7;
+      --bg:#f0fdfd;
+      --ink:#0f172a;
+      --muted:#475569;
+      --card:#ffffff;
+      --ring: 0 0 0 3px rgba(2,132,199,.25);
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(2, 132, 199, .12);
+    }
+
+    html,body{height:100%; margin:0; padding:0;}
+    body{
+      font:17px/1.7 "Georgia", "Times New Roman", serif; color:var(--ink);
+      background: linear-gradient(to bottom right, #e0f7fa, #f0fdfd);
+    }
+
+    h1,h2,h3{font-family:"Trebuchet MS", Verdana, sans-serif; font-weight:700; color:var(--ink)}
+    h1{letter-spacing:0.5px}
+    h2{letter-spacing:0.3px; color:var(--accent)}
+    h3{color:var(--primary)}
+
+    .wrap{max-width:1050px; margin:0 auto; padding:16px;}
+
+    header{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:16px 0;}
+    .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit}
+    .logo{width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,var(--primary),var(--accent)); box-shadow:var(--shadow)}
+    .title{font-size:clamp(18px,5vw,28px); font-weight:700; font-family:"Trebuchet MS", Verdana, sans-serif}
+    .subtitle{font-size:clamp(12px,3.5vw,15px); color:var(--muted); font-family:"Georgia", serif}
+
+    .cta{display:flex; gap:8px; flex-wrap:wrap}
+    .btn{appearance:none; border:none; cursor:pointer; border-radius:999px; padding:8px 14px; font-size:clamp(14px,3.5vw,16px); font-weight:600; background:var(--accent); color:white; box-shadow:var(--shadow); font-family:"Trebuchet MS", Verdana, sans-serif; text-decoration:none}
+    .btn.alt{background:white; color:var(--accent); border:1px solid rgba(2,132,199,.2)}
+
+    .hero{display:grid; grid-template-columns:1.1fr .9fr; gap:18px; align-items:center; margin:18px 0 26px}
+    @media (max-width:800px){.hero{grid-template-columns:1fr}}
+
+    .card{background:rgba(255,255,255,0.95); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px; font-family:"Georgia", serif; backdrop-filter: blur(6px);}    
+    .hero h1{margin:.2em 0 .3em; font-size:clamp(24px,6vw,42px)}
+    .hero p{color:var(--muted); margin:0 0 12px; font-size:clamp(15px,4vw,17px)}
+
+    .hero-img{position:relative; overflow:hidden; border-radius:var(--radius); box-shadow:var(--shadow)}
+    .hero-img img{display:block; width:100%; height:auto}
+
+    .tag{display:inline-block; font-size:clamp(12px,3.5vw,14px); text-transform:uppercase; color:var(--accent); background:rgba(2,132,199,.08); padding:4px 10px; border-radius:999px; font-family:"Trebuchet MS", sans-serif}
+
+    section{margin:28px 0; position:relative; z-index:1}
+    section h2{font-size:clamp(20px,5vw,28px); margin:0 0 12px}
+    .grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:14px}
+
+    .price{display:flex; flex-direction:column; gap:6px; padding:14px; border-radius:14px; background:linear-gradient(to right, rgba(14,165,181,.08), rgba(2,132,199,.06)); border:1px solid rgba(2,132,199,.12)}
+    .price h3{margin:0; font-size:clamp(16px,4.5vw,18px); font-family:"Trebuchet MS", sans-serif}
+    .price small{color:var(--muted); font-family:"Georgia", serif; font-size:clamp(12px,3.5vw,14px)}
+    .price p{margin:4px 0 0; font-size:clamp(14px,4vw,15px); color:var(--muted)}
+
+    .note{font-size:clamp(12px,3.5vw,14px); color:var(--muted)}
+
+    .hours{margin-top:20px; font-size:clamp(14px,4vw,15px); color:var(--muted); font-style:italic}
+
+    /* --- Video block: portrait 9:16 and smaller on desktop --- */
+    .video{position:relative; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); background:linear-gradient(135deg, rgba(14,165,181,.1), rgba(2,132,199,.1)); max-width: min(100%, 360px); margin:auto}
+    .video video{width:100%; height:auto; aspect-ratio:9/16; object-fit:contain; display:block; border-radius:12px}
+    .video .cap{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; font-weight:700; text-shadow:0 1px 15px rgba(0,0,0,.15); font-family:"Trebuchet MS", sans-serif; font-size:clamp(16px,4.5vw,20px)}
+
+    footer{margin:30px 0 10px; color:var(--muted); font-size:clamp(12px,3.5vw,14px); font-family:"Georgia", serif}
+    .inline-list{display:flex; flex-direction:column; gap:10px}
+    .contact-links{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px}
+    .contact-links a{display:inline-block; padding:6px 12px; border-radius:999px; background:var(--accent); color:#fff; font-weight:600; text-decoration:none; box-shadow:var(--shadow); font-size:clamp(13px,4vw,15px)}
+    .contact-links a:hover{background:#0369a1}
+      /* Alert (UA) under video */
+    .alert{display:none; margin:10px auto 0; max-width:min(100%, 420px); color:#991b1b; background:#fee2e2; border:1px solid #fecaca; padding:10px 12px; border-radius:12px; font-family:Trebuchet MS,Verdana,sans-serif; font-size:14px}
+    .alert strong{display:block; margin-bottom:4px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header aria-label="Záhlaví">
+      <a class="brand" href="#" aria-label="Domů">
+        <span class="logo" aria-hidden="true"></span>
+        <div>
+          <div class="title">Masáže u vás doma</div>
+          <div class="subtitle">Relax & sport • Olomouc a okolí</div>
+        </div>
+      </a>
+      <nav class="cta" aria-label="Kontakty">
+        <a class="btn alt" href="tel:+420720520262">+420 720 520 262</a>
+        <a class="btn" href="https://wa.me/420720520262" target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" aria-label="Hlavní sekce">
+        <div class="card">
+          <span class="tag">🌿 O mně</span>
+          <h1></h1>
+          <p>Jmenuji se Pavlo a jsem certifikovaný masér, pro kterého je masáž nejen prací, ale také uměním a posláním ✨.</p>
+          <p>📜 Mám osvědčení ze sportovně‑rekondiční masáže a certifikáty na:<br>
+           • baňkovou masáž 🟤<br>
+           • relaxační masáž 💆‍♂️<br>
+           • masáž horkými kameny 🔥</p>
+          <p>Kombinací různých technik pomáhám uvolnit tělo od napětí 💪, obnovit síly ⚡️, dodat energii 🔥 a vrátit jasnost mysli 🧘‍♂️.</p>
+          <p>🤲 Komunikuji s lidmi prostřednictvím dotyku – každým pečlivým pohybem přináším klientovi hlubokou relaxaci 🌸 a harmonii.</p>
+          <p>🚗 Přijedu přímo k vám domů, abyste si užili maximální pohodlí: po masáži můžete hned odpočívat 🛌 ve svém prostoru a uchovat si stav klidu.</p>
+          <p>💎 Masáž pro mě není jen procedura, ale okamžik obnovy, který přináší lehkost těla, vnitřní rovnováhu ⚖️ a novou energii 🌞.</p>
+        </div>
+
+        <figure class="hero-img" aria-label="Ilustrační fotografie">
+          <img src="photo_2025-08-31_16-15-58.jpg" alt="Foto maséra Pavla s certifikátem" loading="lazy" />
+        </figure>
+      </section>
+
+      <!-- SERVICES & PRICES -->
+      <section id="ceny" aria-label="Služby a ceník">
+        <h2>Služby a ceny</h2>
+        <div class="grid" role="list">
+          <div class="price" role="listitem">
+            <div>
+              <h3>Sportovní masáž</h3>
+              <small>45 min – 750 Kč • 60 min – 900 Kč • 90 min – 1 200 Kč</small>
+              <p>Podporuje regeneraci svalů po výkonu, zlepšuje pružnost a pomáhá předcházet zraněním. Ideální pro sportovce i aktivní lidi.</p>
+            </div>
+          </div>
+
+          <div class="price" role="listitem">
+            <div>
+              <h3>Relaxační masáž</h3>
+              <small>45 min – 650 Kč • 60 min – 800 Kč • 90 min – 1 100 Kč</small>
+              <p>Uklidňuje mysl, snižuje stres a napětí. Přináší pocit harmonie a uvolnění, které podpoří celkovou pohodu a kvalitní spánek.</p>
+            </div>
+          </div>
+
+          <div class="price" role="listitem">
+            <div>
+              <h3>Baňkování + masáž</h3>
+              <small>Terapeutická kombinace • 60 min – 900 Kč</small>
+              <p>Zlepšuje prokrvení, odstraňuje bloky a podporuje detoxikaci. Spojuje výhody klasické masáže a baňkové terapie.</p>
+            </div>
+          </div>
+        </div>
+        <div class="hours">
+          <h3>🕒 Pracovní doba:</h3>
+          <p>Nemám pevně stanovenou pracovní dobu – domluvíme se v jakýkoli čas, který vám vyhovuje ⏰.</p>
+          <p>Vše je individuální a přizpůsobené vašim potřebám ✨.</p>
+          <p>Můžete mi psát kdykoli, stačí SMS 📩.</p>
+        </div>
+
+        <div class="hours">
+          <h3>🚗 Dojezd k vám:</h3>
+          <p>Dojazd do 5 km je zdarma.</p>
+          <p>Při vzdálenosti nad 5 km účtuji 15 Kč za každý kilometr, přičemž je zahrnuta cesta tam i zpět 🚙.</p>
+        </div>
+      </section>
+
+      <div class="transition-bg"></div>
+
+      <!-- GIFT CERTIFICATES VIDEO -->
+      <section id="darky" aria-label="Dárkové poukazy">
+        <h2>Dárkové poukazy pro vaše blízké</h2>
+
+        <div class="video card">
+          <video id="giftVideo" controls preload="metadata" playsinline style="width:100%;" poster="">
+            <!-- Primary: MP4 (H.264 + AAC) -->
+            <source src="darky_720x1280_h264.mp4" type="video/mp4">
+            <!-- Fallback: WebM (VP9 + Opus) -->
+            <source src="darky_720x1280_vp9.webm" type="video/webm">
+            <!-- User file: original MOV (QuickTime container) -->
+            <source src="IMG_9319.MOV" type="video/quicktime">
+            Váš prohlížeč nepodporuje HTML5 video.
+          </video>
+          
+        </div>
+        <div id="videoAlert" class="alert" role="alert">
+          <strong>Відео не відтворюється.</strong>
+          Схоже, файл не у підтримуваному кодеку (наприклад, HEVC/H.265). 
+          Будь ласка, перекодуй у <b>MP4 (H.264 + AAC)</b> розміром <b>720×1280</b>. 
+          Після цього назви файл <code>darky_720x1280_h264.mp4</code> і поклади поруч з <code>index.html</code>.
+        </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function(){
+        const v = document.getElementById('giftVideo');
+        if(!v) return;
+
+        // Створюємо м'який алерт (банер) під блоком відео
+        function showAlert(text){
+          const note = document.createElement('div');
+          note.setAttribute('role','alert');
+          note.style.cssText = 'margin:10px auto 0;max-width:360px;color:#1f2937;background:#fff8e1;border:1px solid #fde68a;padding:12px 14px;border-radius:12px;font-family:Trebuchet MS,Verdana,sans-serif;font-size:14px;box-shadow:0 10px 20px rgba(0,0,0,.06)';
+          note.innerHTML = text;
+          const container = document.querySelector('#darky');
+          if(container) container.appendChild(note);
+        }
+
+        // Перевірка підтримки MOV/H.264
+        const qtSupport = v.canPlayType('video/quicktime; codecs="h264,aac"');
+        const mp4Support = v.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"');
+
+        if(!qtSupport && !mp4Support){
+          showAlert('⚠️ Ваш браузер може не підтримувати поточний формат. Рекомендовано завантажити <strong>MP4 (H.264/AAC) 720×1280</strong>. <br>Спробуйте також резервний <em>WebM</em> або відкрийте відео за посиланням: <a href="IMG_9319.MOV">завантажити MOV</a>.');
+        }
+
+        // Якщо програвач ловить помилку — підказуємо перекодувати
+        v.addEventListener('error', () => {
+          showAlert('❌ Відео не вдалося відтворити. Найімовірніше файл <strong>IMG_9319.MOV</strong> закодований у HEVC/H.265 або інший непідтримуваний кодек. Будь ласка, перекодуйте у <strong>MP4 (H.264 + AAC)</strong> 720×1280.');
+        }, { once:true });
+      })();
+    </script>
+    </main>
+
+    <script>
+      (function(){
+        const v = document.getElementById('giftVideo');
+        if(!v) return;
+        v.addEventListener('error', () => {
+          const msg = document.createElement('div');
+          msg.setAttribute('role','alert');
+          msg.style.cssText = 'margin:10px auto 0;max-width:360px;color:#b91c1c;background:#fee2e2;border:1px solid #fecaca;padding:10px 12px;border-radius:12px;font-family:Trebuchet MS,Verdana,sans-serif;font-size:14px;';
+          msg.textContent = 'Video se nepodařilo načíst. Zkontrolujte název souboru, příponu a kodek (H.264/AAC pro MP4). Očekáváme soubory vedle index.html.';
+          const container = document.querySelector('#darky');
+          if(container) container.appendChild(msg);
+        }, { once:true });
+      })();
+    </script>
+    </main>
+
+  <script>
+  (function(){
+    const v = document.getElementById('giftVideo');
+    const alertBox = document.getElementById('videoAlert');
+    if(!v || !alertBox) return;
+
+    function showAlert(msg){
+      if(msg) alertBox.querySelector('strong').textContent = msg;
+      alertBox.style.display = 'block';
+    }
+
+    // Quick capability sniff for H.264 + AAC
+    const canH264 = v.canPlayType && v.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"');
+    const canWebM = v.canPlayType && v.canPlayType('video/webm; codecs="vp9, opus"');
+
+    // If neither looks playable, warn early
+    if(!canH264 && !canWebM){
+      showAlert('Ваш браузер може не підтримувати потрібні кодеки. Спробуй інший браузер або перекодуй відео у MP4 (H.264/AAC).');
+    }
+
+    v.addEventListener('error', function(){
+      // If MP4 failed, try WebM programmatically
+      const srcs = Array.from(v.querySelectorAll('source')).map(s => s.getAttribute('src'));
+      // If none worked, show alert
+      showAlert('Відео не відтворюється. Перевір назву файлу, шлях та кодеки. Рекомендовано MP4 (H.264/AAC) 720×1280.');
+    }, { once:true });
+  })();
+  </script>
+
+  <footer>
+      <div class="inline-list">
+        <span>© <span id="year"></span> Masáže u vás doma</span>
+        <div class="contact-links">
+          <a href="mailto:masaz.pavlik@gmail.com">Email</a>
+          <a href="https://wa.me/420720520262" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://www.instagram.com/masaz_k_vam" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/share/16BQev9K6k/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.tiktok.com/@touch_by_pavlik?_t=ZN-8zIHukjrjIA&_r=1" target="_blank" rel="noopener">TikTok</a>
+          <a href="tel:+420720520262">Telefon</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
